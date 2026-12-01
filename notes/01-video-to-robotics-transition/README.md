@@ -1,178 +1,145 @@
 # 비디오 모델은 어떻게 로보틱스로 이어졌나
 
-**한국어** | [English](https://2seungeun.github.io/2seungeun/notes/01-video-to-robotics-transition/english.html)
+**한국어** | [English](english.html)
 
-<p align="center" class="article-byline">By <a class="article-author" href="https://www.linkedin.com/in/lee-seungeun" target="_blank" rel="author me noopener">이승은</a><span aria-hidden="true"> — </span><time datetime="2026-09-01">2026년 9월 1일</time><span aria-hidden="true"> · </span>수정 <time datetime="2026-11-03">2026년 11월 3일</time></p>
+<p class="article-byline">By <a href="https://www.linkedin.com/in/lee-seungeun" rel="author me">이승은</a> · 2026년 9월 1일 작성 · 2026년 12월 1일 기준</p>
 
-비디오를 하던 사람들이 로보틱스로 많이 넘어간 것 같다는 인상에서 시작했다. 그런데 사람의 현재 소속만 따라가서는 이 흐름이 잘 보이지 않았다. 원래 어떤 비디오 문제를 풀었는지, 그 경험이 로봇에서 어디에 쓰였는지를 함께 봐야 했다.
+비디오를 연구하던 사람들이 로보틱스로 많이 넘어간 것 같다는 인상에서 시작했다. 소속만 따라가서는 그 흐름이 잘 보이지 않았다. 어떤 비디오 문제를 풀었고, 그 표현이나 예측 구조가 로봇에서 무슨 역할을 맡았는지를 함께 봐야 했다.
 
-기존 분석이 다루는 표본은 연구자 46명과 논문·프로젝트 자료 74건이다. 74건은 연구 논문 73편과 공식 1X 프로젝트 기사(P032) 1건이다. 둘은 1:1 목록이 아니다. 한 논문에 여러 연구자가 있고, 한 연구자도 여러 논문에 걸친다. 연구자 단위 비교를 할 때만 대표 비디오 논문과 대표 로보틱스 논문을 한 편씩 골랐다.
+이 글은 연구자 **46명**과 자료 **88건**을 연결한 지도다. 자료는 연구 논문 86편과 공식 프로젝트 기사·발표 2건으로 구성된다. 연구자 가운데 **30명**은 서로 다른 대표 비디오 논문과 로봇 논문의 인용수를 바탕으로 Bridge Impact를 계산했다. 자료·인용수 확인 기준일은 **2026년 12월 1일**이다.
 
-논문·프로젝트 자료는 쓰임에 따라 세 묶음으로 나눴다.
-
-| 자료 묶음 | 건수 | 뜻 | 엑셀 표기 |
-|---|---:|---|---|
-| 직접 연결 자료 | 34 | 논문 또는 공식 프로젝트에서 비디오의 표현, 예측, 생성 구조가 로봇 문제에 쓰인 것이 확인됨 | Yes |
-| 흐름을 설명하는 주변 사례 | 22 | 로봇 실험은 없거나 직접 연결은 아니지만, 기술 계보와 비교에 필요함 | Adjacent |
-| 한쪽 분야의 기준 논문 | 18 | 비디오 또는 로보틱스 한쪽의 대표 작업으로, 연구자의 출발점과 도착점을 확인하는 데 사용함 | No |
-
-## 2026년 11월 3일 업데이트: 연결 이후에는 무엇을 하나
-
-최신 연구에서는 비디오 예측을 로봇의 행동으로 바꾸는 연결 자체와 함께, **어떤 미래 정보를 예측하고 그 결과를 학습 과정에 어떻게 되돌릴지**가 더 구체화되고 있다. 아래는 원문과 공식 발표를 확인한 10건의 선별 보강 자료다. 9편의 논문과 1건의 공식 발표이며, 5~7월 누락 자료와 9~11월 신규·개정 자료를 포함한다. 전수조사나 새 연구자 순위는 아니다.
-
-| 자료 · 확인 버전 | 연결 방식 | 근거와 해석 범위 |
-|---|---|---|
-| [Turning Video Models into Generalist Robot Policies (VERA)](https://arxiv.org/abs/2605.27817) · v1 · 2026-05-27 | G1 → Planning + video-to-action | action-free 비디오 계획과 로봇별 IDM을 분리. 실제 로봇 실험이 있으며, 5월 논문을 이번에 보강한 사례다. |
-| [Cosmos 3: Omnimodal World Models for Physical AI](https://arxiv.org/abs/2606.02800) · v4 · 2026-06-23 | G2/G3 (task-dependent) → World simulation / policy backbone | 여러 모달리티를 다루는 월드 모델 계열. 전체 제품군을 한 코드에 넣기보다 사용한 모델·작업별로 G2/G3를 구분해야 한다. |
-| [WorldScape Policy 2.0](https://arxiv.org/abs/2607.18840) · v3 · 2026-10-20 | G3 → Direct policy | 영상·행동 공동 모델링에 시각 및 이벤트 메모리를 결합. 시뮬레이션과 실제 플랫폼 실험이 있으며 10월 개정본까지 확인했다. |
-| [Robot-Factored World Models via Robot Rendering (RoFacto)](https://arxiv.org/abs/2607.22535) · v2 · 2026-11-02 | G2 → World simulation / data generation | 제어기·기구학·URDF 렌더링으로 행동 조건을 구성하고 장면 반응을 예측. 11월 카메라레디 개정본에서 embodiment 전이를 다룬다. |
-| [Modality-Autoregressive World-Action Models (ModAR)](https://arxiv.org/abs/2609.17524) · v2 · 2026-10-08 | U2/U3 + multimodal prediction → Direct policy | 미래 track·feature·depth를 순차 예측한 뒤 행동을 생성. from-scratch 학습과 실제 양팔 실험이므로 비디오 사전학습의 효과로 해석하면 안 된다. |
-| [RoboCoach: World Models as Active Coaches for Compositional Robot Skills](https://arxiv.org/abs/2609.39685) · v1 · 2026-09-30 | G2 → Evaluation → targeted supervision | 상상한 하위 작업 실패로 시연 수집 대상과 expert 업데이트를 선택. 동일 예산 비교와 실제 로봇 실험을 포함하며, 기존 분류에 coaching 용도를 명시할 필요를 보여준다. |
-| [R²-WAM: Repair-and-Reject Post-Training for World Action Models](https://arxiv.org/abs/2610.04913) · v2 · 2026-10-07 | G2/G3 system → Policy refinement | action-video 일관성을 먼저 보정하고 열등한 행동 샘플을 후학습에 활용. 실제 로봇 근거가 있으며 같은 R²-WAM 이름의 N08·N09와 다른 논문이다. |
-| [What Visual Representations Do World Action Models Need?](https://arxiv.org/abs/2610.13024) · v1 · 2026-10-09 | G3 + visual representations → Direct policy | WAM의 표현·결합 방식을 통제 비교하고 미래 feature 공동 예측을 검토. Representation Recipe라는 R²-WAM으로, repair-and-reject나 replay와 다르다. |
-| [Data-Free Continual Learning for World Action Model with Rectified Generative Replay](https://arxiv.org/abs/2610.18038) · v2 · 2026-10-14 | G3 → Continual learning / generative replay | 생성한 관측·행동 rollout으로 과거 작업을 복습하며 완료 후 절단과 일관성 필터링을 적용. 과거 실제 학습 데이터 없이 수행하고 실제 로봇 실험도 포함한다. |
-| [Genie 4: A new generation of world simulation](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) · Official announcement · 2026-10-27 | G2 context (provisional) → Interactive simulation | Gemini가 유도하는 휴머노이드 작업 시뮬레이션을 공개. 이 발표만으로 실제 하드웨어 정책 전이가 검증된 것은 아니므로 주변 맥락으로 분류한다. |
-
-이 자료들이 더하는 관점은 세 가지다. VERA와 RoFacto는 비디오와 로봇 사이의 **행동 인터페이스**를 구체화한다. ModAR와 표현 비교 연구는 픽셀 복원 외의 **작업에 필요한 미래 정보**를 따져 묻는다. RoboCoach와 두 후학습·replay 연구는 예측을 **데이터 선택, 정책 개선, 기존 능력 보존**에 되돌린다. 따라서 기존의 perception·simulation·planning·policy 분류에 학습 루프 안의 쓰임을 함께 기록할 필요가 있다. 이는 이 글의 해석이며, 서로 다른 논문의 성능을 직접 비교한 결론은 아니다.
-
-아래의 46명·74건 집계와 차트는 기존 표본에 대한 분석이다. 이번 10건은 엑셀의 `Update_2026_11_03` 시트 및 [갱신 데이터](updates/2026-11-03.json)에 별도로 기록했다. 합쳐서 보관한 자료는 84건이지만, 새 자료의 역할 분류는 잠정적이며 기존 34건 직접 연결 표본·연구자 행렬에는 섞지 않았다. 인용수와 영향력 순위는 **2026-11-03 OpenAlex 조회값**으로 갱신했다. 전체 자료 중 논문 82편을 조회했고 공식 기사·발표 2건은 학술 인용수 집계에서 제외했다. 새 논문의 0은 해당 OpenAlex 레코드의 관측값이며, 모든 색인에서 인용이 없다는 뜻은 아니다.
-
-## 전환이라기보다는 경계가 섞이고 있었다
-
-46명은 겹치지 않게 세 유형 중 하나에만 넣었다. 확인 가능한 비디오 출발점이나 개인 단위의 물리 로봇 연결 근거가 없는 경우는 이 분모에서 제외했다.
-
-| 유형 | 인원 | 이 글에서의 의미 |
+| 자료의 쓰임 | 건수 | 포함 기준 |
 |---|---:|---|
-| Switcher | 1 | 주 연구 주제나 조직이 비디오에서 로보틱스와 월드 모델로 뚜렷하게 이동 |
-| Bridger | 34 | 두 분야에서 중요한 작업을 했거나 기술을 직접 연결 |
+| 직접 연결 | 43 | 비디오 생성·예측·시간적 표현이 로봇 문제에 사용된 논문 또는 공식 프로젝트 자료 |
+| 주변 사례·기술 계보 | 24 | 상호작용형 시뮬레이션, 비교 기준, 예측 구조를 설명하지만 직접적인 물리 로봇 전이 근거는 부족한 자료 |
+| 한쪽 분야의 기준점 | 21 | 연구자의 비디오 또는 로보틱스 작업을 확인하는 대표 논문 |
+
+한 논문에 여러 연구자가 참여할 수 있고 한 연구자도 여러 자료에 등장한다. 따라서 연구자 수와 논문 수는 다른 단위다. 차트에서는 각 연구자와 자료에 주된 분류를 하나씩 부여해 중복 집계를 피했다.
+
+## 사람의 이동보다 연구 영역의 연결이 더 두드러졌다
+
+| 유형 | 인원 | 의미 |
+|---|---:|---|
+| Switcher | 1 | 주 연구 주제나 조직이 비디오에서 로보틱스·월드 모델로 뚜렷하게 이동 |
+| Bridger | 34 | 두 분야에서 작업했거나 기술을 직접 연결 |
 | Native hybrid | 11 | 비교적 이른 시기부터 비디오와 로보틱스를 함께 연구 |
-| **합계** | **46** | 각 연구자는 한 번만 셈 |
+| **합계** | **46** | 연구자별로 한 번만 집계 |
 
-좁은 의미의 전환은 1명뿐이었다. 그보다는 두 분야를 계속 오가거나, 비디오에서 쓰던 구조를 로봇 문제에 옮긴 `Bridger`가 34명으로 훨씬 많았다. 나머지 11명은 처음부터 두 분야를 함께 한 `Native hybrid`다.
-
-그래서 ‘비디오 연구자들의 대규모 이동’보다는 ‘두 연구 영역의 경계가 빠르게 섞이고 있다’고 보는 편이 맞아 보였다. 나 역시 비디오에서 월드 모델을 거쳐 로보틱스로 관심이 옮겨진 경우라 이 흐름이 더 궁금했던 것 같다.
+이 표본에서는 좁은 의미의 분야 전환보다 두 영역을 오가며 연구를 연결하는 경우가 많았다. 이는 사람들의 경력 이동을 전수조사한 통계가 아니라, 확인 가능한 논문·저자 근거로 만든 표본의 특징이다. 나 역시 비디오에서 월드 모델을 거쳐 로보틱스로 관심이 옮겨졌기에 이 연결이 궁금했다.
 
 ![연구자 전환 유형](assets/researcher_transition_types.png)
 
-## 같은 비디오 모델이라도 로봇에서 맡는 역할은 달랐다
+## 비디오에서 가져온 구조와 로봇에서 맡은 역할
 
-처음에는 비디오 생성과 이해 정도만 나누면 될 줄 알았다. 그런데 논문을 모아 놓고 보니 그 안에서도 경로가 달랐다.
+비디오 생성과 이해를 크게 나누는 것만으로는 연결 방식이 잘 드러나지 않는다. 이 글의 세로축은 **비디오 쪽에서 가져온 구조**, 가로축은 **로봇에서 쓰이는 주된 역할**을 뜻한다.
 
-비디오 생성에서 미래 장면을 생성하거나 예측하는 모델은 world simulation과 planning 쪽으로 이어졌다. V-JEPA처럼 미래를 예측하더라도 픽셀을 복원하지 않는 모델은 일반적인 비디오 생성과 묶기 어려워 `latent prediction`으로 따로 뒀다. 모션이나 트래킹을 배우는 이해 모델(U2)은 로봇의 direct policy로 이어진 경우가 가장 많았고, 일부는 reward와 affordance, planning 쪽으로 연결됐다. Video-language(VL)는 영상과 언어를 함께 학습한 출발점을 뜻한다. 이 계열은 VLA처럼 로봇의 direct policy로 이어진 경우가 가장 많았고, 일부는 perception이나 reward 쪽으로 연결됐다.
+| 코드 | 비디오 쪽 구조 | 분류의 경계 |
+|---|---|---|
+| G1 | 시각 생성 | 로봇 행동이 핵심 입력이 아닌 이미지·비디오 생성 |
+| G2 | 행동 조건부 미래 예측 | 명시적·잠재적·언어로 표현한 제어 행동을 조건으로 미래 상태 예측 |
+| G3 | 시각 상태·행동 생성 | 하나의 모델에서 미래 시각·상태 정보와 행동을 공동 또는 순차 생성 |
+| U1 | 의미·행동 이해 | 비디오의 사건·행동·장면 의미를 표현 |
+| U2 | 모션·트래킹 이해 | 모션, 포인트 궤적, 상호작용, affordance를 표현 |
+| U3 | 잠재 표현 예측 | 픽셀 복원 대신 미래 또는 마스킹된 잠재 표현을 예측 |
+| VL | 비디오·언어 학습 | 시간적 비디오 정보와 언어를 정렬하거나 함께 추론 |
+| Mixed | 여러 능력을 제공하는 모델 계열 | 하나의 모델군을 여러 실험처럼 중복 집계하지 않고, 작업별 능력을 분류 설명에 기록 |
 
-그림의 세로축 코드는 하나의 질문만 답한다. **그 연구자나 논문이 비디오 쪽에서 어떤 아키텍처를 가져왔는가**다. 로봇 모델이 action을 출력한다는 정보는 새로운 코드가 아니라 가로축의 `Direct policy`에 표시한다. 따라서 Track2Act는 포인트 트래킹을 가져왔으므로 U2 → Direct policy이고, GR-2는 영상과 action을 함께 생성하므로 G3 → Direct policy다.
+G2의 언어 조건은 상태를 바꾸는 행동을 지정해야 한다. 단순한 장면 설명만으로 G2가 되지는 않는다. 로봇 모델이 언어를 입력받는다는 사실만으로 VL로 분류하지도 않는다. G3는 출력 구조에 관한 분류이므로, 비디오 사전학습 가중치를 실제로 이전했는지는 별도로 확인해야 한다.
 
-### 비디오 출발 아키텍처 코드
+![연구자의 비디오 출발점과 로봇 역할](assets/architecture_to_robot_role.png)
 
-| 코드 | 짧은 뜻 | 구분 기준 | 로봇에서 자주 맡는 역할 |
-|---|---|---|---|
-| G1 | 영상 생성 | 이미지와 비디오 픽셀이나 토큰을 생성하며, 로봇 action은 핵심 입력이 아님 | 합성 데이터, visual subgoal, video plan |
-| G2 | action 조건 미래 예측 | 명시적·latent·언어로 표현한 제어 action을 조건으로 미래 시각 상태를 예측하며, action을 함께 출력하지 않음 | world simulation, planning |
-| G3 | 영상과 action 공동 생성 | 미래 시각 상태와 action을 함께 생성 | direct policy |
-| U1 | 의미와 행동 이해 | 장면의 사건, 행동, 의미를 표현 | perception backbone |
-| U2 | 모션과 트래킹 이해 | 움직임, 포인트 트랙, 상호작용, affordance를 표현 | perception, reward, policy condition |
-| U3 | latent 미래 예측 | 픽셀 대신 미래의 잠재 표현을 예측 | latent planning |
-| VL | video-language | 영상의 시간 정보와 언어를 정렬하거나 함께 추론 | reward, reasoning, policy conditioning |
+연구자 기준 G1은 planning에 5명으로 가장 많이 연결된다. 자료 기준으로는 G2가 19건으로 가장 크고, world simulation 9건과 planning 7건이 중심이다. 이 차이는 연구자별 대표 경로와 논문별 활용 경로가 같은 분포일 필요가 없음을 보여준다.
 
-생성 계열은 action의 위치로 G1, G2, G3를 가른다. G1은 action이 핵심 조건이 아닌 영상 생성, G2는 action을 조건으로 받되 미래 영상을 만드는 예측, G3는 영상과 action을 함께 만드는 생성이다. 로봇 단계의 최종 출력은 새로운 코드로 만들지 않고 로봇 역할에 포함했다. 별도의 A 코드는 사용하지 않는다. VL은 비디오와 언어를 함께 학습한 출발점이며, 로봇이 언어를 입력받는다는 이유만으로 VL로 분류하지 않는다. G2의 언어 조건은 상태 변화를 제어하는 action을 뜻하며, 단순한 장면 설명 프롬프트만으로는 G2가 되지 않는다.
+![직접 연결 자료의 구조와 로봇 역할](assets/bridge_paper_mechanism_to_robot_role.png)
 
-<details>
-<summary><strong>게임형 G2의 경계 사례</strong> <em>(자세히 보기)</em></summary>
-<p><a href="https://arxiv.org/abs/2408.14837">GameNGen</a>과 <a href="https://arxiv.org/abs/2402.15391">Genie</a>는 과거 화면과 action, 또는 영상에서 배운 latent action을 조건으로 다음 화면을 만들기 때문에 G2에 해당한다. 다만 두 논문 자체에는 로봇이나 물리 시스템으로의 전이가 없다. 기술 흐름을 보여주는 주변 사례에는 넣되, 직접 연결 자료 34건에서는 제외했다. <strong>G2에 해당하는가</strong>와 <strong>로보틱스로 실제 이어졌는가</strong>는 별개의 판단이다.</p>
-<p>아래 그림은 더 넓은 interactive world model 계보를 보여준다. <a href="https://arxiv.org/abs/2406.09455">Pandora</a>와 <a href="https://arxiv.org/abs/2303.13472">Promptable Game Models</a>는 언어로 표현한 action으로 상태 변화를 제어한다. 언어 조건이 있다는 사실만으로 G2 또는 VL이 되는 것은 아니다. 그림의 인용수는 엑셀과 같은 OpenAlex 2026년 11월 3일 조회값을 사용한다.</p>
-<img src="assets/interactive_g2_lineage.png" alt="게임 및 일반 interactive world model 계보" loading="lazy" style="width:100%;height:auto;">
+### 미래 장면에서 실행 가능한 행동으로
+
+[VERA](https://arxiv.org/abs/2605.27817)는 행동 조건이 없는 비디오 계획기와 로봇별 inverse dynamics model을 나눈다. [RoFacto](https://arxiv.org/abs/2607.22535)는 제어기·기구학·로봇 렌더링으로 행동 조건을 구성하고 모델이 장면의 반응을 예측하게 한다. 두 사례는 비디오의 미래 장면과 특정 로봇의 실행 사이에 어떤 인터페이스가 필요한지를 구체화한다.
+
+[Track2Act](https://arxiv.org/abs/2405.01527)는 포인트 트래킹을 로봇 제어에 연결하는 U2 경로다. [V-JEPA 2](https://arxiv.org/abs/2506.09985)는 잠재 공간의 예측을 계획에 사용한다. 이처럼 미래 정보를 사용하더라도 픽셀을 생성하는 모델과 표현을 예측하는 모델은 구분할 필요가 있다.
+
+### 행동 생성에 어떤 미래 정보가 필요한가
+
+[WorldScape Policy 2.0](https://arxiv.org/abs/2607.18840)은 영상·행동 모델에 시각 및 이벤트 메모리를 결합한다. [ModAR](https://arxiv.org/abs/2609.17524)는 미래의 track·feature·depth 등 여러 정보를 순차 생성한 뒤 행동을 예측한다. ModAR는 from-scratch 학습이므로 결과를 비디오 사전학습의 효과로 해석해서는 안 된다.
+
+[What Visual Representations Do World Action Models Need?](https://arxiv.org/abs/2610.13024)는 표현 종류와 결합 방식을 통제해 비교한다. 이 사례들은 영상이 보기 좋게 복원되는가와 별개로, 조작에 필요한 미래 정보가 행동 모델에 전달되는지를 묻게 한다. [Cosmos 3](https://arxiv.org/abs/2606.02800)처럼 추론·생성·행동 모델링을 함께 제공하는 계열은 Mixed로 한 번 집계하고 개별 작업의 능력은 따로 설명한다.
+
+### 예측한 결과를 학습 과정으로 되돌리기
+
+월드 모델은 실행 중 계획뿐 아니라 무엇을 더 학습할지 결정하는 데도 쓰인다. [RoboCoach](https://arxiv.org/abs/2609.39685)는 상상한 하위 작업 실패를 이용해 시연 수집 대상과 expert 업데이트를 정한다. [Repair-and-Reject](https://arxiv.org/abs/2610.04913)는 행동과 예측 영상의 일관성을 보정한 뒤 불리한 행동 샘플을 정책 후학습에 사용한다. [Rectified Generative Replay](https://arxiv.org/abs/2610.18038)는 생성한 관측·행동 rollout으로 과거 작업을 복습하며, 작업 완료 판정과 일관성 필터링을 적용한다.
+
+이 세 경로는 표의 **Policy improvement**로 집계했다. 같은 R²-WAM 약칭을 쓰는 Repair-and-Reject, Representation Recipe, Rectified Generative Replay는 서로 다른 논문이므로 제목과 arXiv ID로 구분한다. 이 글에서 읽은 공통 흐름은 비디오 예측이 계획·정책의 입력을 넘어 데이터 수집, 정책 개선, 능력 보존을 잇는 학습 과정에 들어간다는 것이다.
+
+<details markdown="1">
+<summary><strong>게임·상호작용형 월드 모델의 경계</strong></summary>
+
+[Genie](https://arxiv.org/abs/2402.15391)와 [GameNGen](https://arxiv.org/abs/2408.14837)은 행동 조건부 상태 예측이라는 점에서 G2지만, 해당 논문만으로 물리 로봇 전이가 확인되지는 않는다. 언어로 상태 변화를 지정하는 Pandora와 Promptable Game Models도 이런 기술 계보를 설명하는 맥락에 놓인다. [Genie 4 공식 발표](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)의 휴머노이드 작업 시뮬레이션 역시 실제 하드웨어 정책 전이가 입증된 결과와 구분했다.
+
+![상호작용형 월드 모델 계보](assets/interactive_g2_lineage.png)
+
 </details>
 
-## G1 연구자는 planning에 가장 많이 닿았고, 직접 연결 자료는 G2가 더 많았다
+## 두 분야에서 확인한 대표 작업과 인용수
 
-두 그림은 같은 코드와 같은 로봇 역할을 쓴다. 첫 그림은 연구자 46명을 세고, 두 번째 그림은 직접 연결 자료 34건을 센다. 재검토 전에는 연구자 쪽 G3가 0명이었지만, Cosmos Policy의 실제 저자와 구조를 다시 대조한 뒤 Moo Jin Kim과 Yihuai Gao를 G3 → Direct policy로 바로잡았다. 자료 표의 G3 두 편은 GR-2와 Cosmos Policy다.
-
-![연구자의 비디오 출발점](assets/architecture_to_robot_role.png)
-
-G1 → Planning에 해당하는 연구자는 5명이다. Yilun Du, Jiajun Wu, Karthik Dharmarajan, Ruohan Zhang, Wenlong Huang이 여기에 들어간다. Sherry Yang은 UniPi의 저자가 아니므로 이 목록에서 빼고, 실제 저자인 UniSim을 따라 G2 → World simulation으로 옮겼다.
-
-자료 수로 보면 G1은 data generation 1건, planning 2건, direct policy 1건이다. G2는 data generation 1건, world simulation 8건, planning 7건으로 이어졌다.
-
-![직접 연결 자료의 비디오 메커니즘과 로봇 역할](assets/bridge_paper_mechanism_to_robot_role.png)
-
-연구자 기준으로 G1은 planning 5명, direct policy 4명, world simulation 1명으로 이어졌다. G2는 planning 3명이고 world simulation, direct policy, data generation이 각각 2명이다. G1 출신 연구자는 planning 쪽에 가장 많이 모였지만, 직접 연결 자료 수에서는 G1 4건보다 G2 16건이 훨씬 많았다. 이 표본에서 논문으로 가장 선명하게 드러난 경로는 **action-conditioned 미래 예측에서 world simulation과 planning으로 이어지는 흐름**이었다.
-
-그래도 생성, 이해, video-language를 한 덩어리로 세지 않고 로봇에서 맡는 역할까지 연결해 보니 처음의 인상은 조금 달라졌다. 핵심은 사람의 이동 자체보다 **비디오에서 배운 표현과 예측 구조가 로봇의 world model, planning, policy로 옮겨가는 과정**에 가까웠다.
-
-## 참고
-
-엑셀에는 46명의 연구자 표, 74건의 논문·프로젝트 자료 표, 하나의 코드 체계로 집계한 연구자와 논문 행렬, 전환 유형, 분류 기준과 출처가 들어 있다. 이번 재검토에서는 대표 논문의 저자 목록과 링크를 다시 대조했다. 물리 로봇 연결을 개인 단위로 확인하지 못한 Andrea Vedaldi, João Carreira, José Lezama, Lijun Yu, Tim Brooks, Xun Huang은 연구자 표본에서 제외했다. 세부 수정 내역은 엑셀의 `Audit_Log` 시트에 남겼다.
-
-- [조사 데이터 내려받기](video_to_robotics_architecture_pilot.xlsx)
-- 인용수 기준일: 2026-11-03
-
-### 인용수는 누적값과 연차 보정값을 같이 봤다
-
-인용수는 2026년 11월 3일 조회한 [OpenAlex](https://openalex.org/) cited_by_count로 통일했다. 검색 서비스마다 합본 방식이 달라 숫자는 달라질 수 있으므로, 이 값은 절대값이라기보다 같은 출처 안에서 비교하기 위한 스냅샷이다.
-
-누적 인용수만 보면 오래된 논문이 유리해진다. 최신 논문을 함께 보기 위해 다음 보조값을 계산했다.
+Bridge Impact는 서로 다른 대표 비디오 논문과 로봇 논문이 있고, 양쪽 작업이 중요하다고 분류된 연구자 30명에 대해 계산했다. 46명 중 서로 다른 논문 쌍을 확인한 사람은 34명이며, 나머지 4명은 중요도 선정 조건에 해당하지 않아 점수를 부여하지 않았다. 같은 브리지 논문 한 편을 양쪽에 쓰는 11명과 공식 프로젝트 역할 근거를 사용하는 1명도 점수 계산에서 제외했다.
 
 $$
-\text{Citations per year}
-= \frac{\text{Observed citations}}
-{\max(1,\ 2026-\text{publication year}+1)}
+\mathrm{Bridge\ Impact}=\sqrt{(C_{video}+1)(C_{robotics}+1)}\times w_{evidence}
 $$
 
-2025년 논문은 2년 차, 2023년 논문은 4년 차로 친다. 월 단위 citation velocity나 분야 보정값은 아니고, 논문 나이에 따른 차이를 거칠게 확인하는 값이다.
+High는 1.0, Medium은 0.8이다. 직접 저자 또는 공식 근거가 충분히 확인되는 연결을 High로, 한쪽 근거가 간접적이거나 충분히 확인되지 않은 연결을 Medium으로 분류한다. 이는 표본의 연결 근거를 보수적으로 반영하는 규칙이며 통계적으로 추정한 가중치는 아니다. 동점에는 같은 순위를 주고 다음 순위는 건너뛴다.
 
-![누적 인용수와 연차 보정 인용수](assets/top_bridge_papers_by_citations.png)
+| 순위 | 연구자 | 대표 비디오 논문 · 인용수 | 대표 로봇 논문 · 인용수 | Bridge Impact |
+|---:|---|---|---|---:|
+| 1 | Adrien Bardes | [V-JEPA](https://arxiv.org/abs/2404.08471) · 940 | [V-JEPA 2](https://arxiv.org/abs/2506.09985) · 1,461 | 1,172.92 |
+| 1 | Mahmoud Assran | [V-JEPA](https://arxiv.org/abs/2404.08471) · 940 | [V-JEPA 2](https://arxiv.org/abs/2506.09985) · 1,461 | 1,172.92 |
+| 1 | Nicolas Ballas | [V-JEPA](https://arxiv.org/abs/2404.08471) · 940 | [V-JEPA 2](https://arxiv.org/abs/2506.09985) · 1,461 | 1,172.92 |
+| 1 | Quentin Garrido | [V-JEPA](https://arxiv.org/abs/2404.08471) · 940 | [V-JEPA 2](https://arxiv.org/abs/2506.09985) · 1,461 | 1,172.92 |
+| 1 | Yann LeCun | [V-JEPA](https://arxiv.org/abs/2404.08471) · 940 | [V-JEPA 2](https://arxiv.org/abs/2506.09985) · 1,461 | 1,172.92 |
+| 6 | Jinwei Gu | [Cosmos](https://arxiv.org/abs/2501.03575) · 1,210 | [Cosmos Policy](https://arxiv.org/abs/2601.16163) · 580 | 838.80 |
+| 7 | Chelsea Finn | [Deep Visual Foresight](https://arxiv.org/abs/1610.00696) · 950 | [Visual Foresight](https://arxiv.org/abs/1812.00568) · 562 | 731.72 |
+| 7 | Sergey Levine | [Deep Visual Foresight](https://arxiv.org/abs/1610.00696) · 950 | [Visual Foresight](https://arxiv.org/abs/1812.00568) · 562 | 731.72 |
+| 9 | Agrim Gupta | [WALT](https://arxiv.org/abs/2312.06662) · 425 | [VIMA](https://openreview.net/forum?id=oU2DzdTI94) · 758 | 568.62 |
+| 9 | Fei-Fei Li | [WALT](https://arxiv.org/abs/2312.06662) · 425 | [VIMA](https://openreview.net/forum?id=oU2DzdTI94) · 758 | 568.62 |
+| 11 | Yilun Du | [UniPi](https://arxiv.org/abs/2302.00111) · 928 | [RoboDreamer](https://arxiv.org/abs/2404.12377) · 322 | 547.78 |
+| 12 | Frederik Ebert | [Visual Foresight](https://arxiv.org/abs/1812.00568) · 562 | [RoboNet](https://arxiv.org/abs/1910.11215) · 463 | 511.11 |
+| 12 | Sudeep Dasari | [Visual Foresight](https://arxiv.org/abs/1812.00568) · 562 | [RoboNet](https://arxiv.org/abs/1910.11215) · 463 | 511.11 |
+| 14 | Thomas Brox | [FlowNet](https://arxiv.org/abs/1504.06852) · 5,169 | [FlowControl](https://arxiv.org/abs/2007.00291) · 33 | 419.26 |
+| 15 | Linxi Fan | [MineDojo](https://arxiv.org/abs/2206.08853) · 209 | [VIMA](https://openreview.net/forum?id=oU2DzdTI94) · 758 | 399.24 |
+| 15 | Yuke Zhu | [MineDojo](https://arxiv.org/abs/2206.08853) · 209 | [VIMA](https://openreview.net/forum?id=oU2DzdTI94) · 758 | 399.24 |
+| 17 | Ming-Yu Liu | [Video-to-Video Synthesis](https://arxiv.org/abs/1808.06601) · 988 | [PointWorld](https://arxiv.org/abs/2601.03782) · 157 | 395.30 |
+| 18 | Deepak Pathak | [Watching Objects Move](https://arxiv.org/abs/1612.06370) · 528 | [WHIRL](https://arxiv.org/abs/2207.09450) · 172 | 302.52 |
+| 19 | Russell Mendonca | [Video Affordances (VRB)](https://arxiv.org/abs/2304.08488) · 415 | [Structured World Models (SWIM)](https://arxiv.org/abs/2308.10901) · 197 | 287.00 |
+| 20 | Yusuf Aytar | [Motion Prompting](https://arxiv.org/abs/2412.02700) · 233 | [RoboCat](https://arxiv.org/abs/2306.11706) · 349 | 286.18 |
+| 21 | Shikhar Bahl | [Video Affordances (VRB)](https://arxiv.org/abs/2304.08488) · 415 | [WHIRL](https://arxiv.org/abs/2207.09450) · 172 | 268.27 |
+| 22 | David Fan | [Motion-Guided Masking](https://arxiv.org/abs/2308.12962) · 48 | [V-JEPA 2](https://arxiv.org/abs/2506.09985) · 1,461 | 267.65 |
+| 23 | Abhinav Gupta | [Track2Act](https://arxiv.org/abs/2405.01527) · 289 | [Gen2Act](https://arxiv.org/abs/2409.16283) · 229 | 258.26 |
+| 23 | Homanga Bharadhwaj | [Track2Act](https://arxiv.org/abs/2405.01527) · 289 | [Gen2Act](https://arxiv.org/abs/2409.16283) · 229 | 258.26 |
+| 25 | Xiaolong Wang | [Cycle-Consistency of Time](https://arxiv.org/abs/1903.07593) · 597 | [Human Grasp Affordance](https://arxiv.org/abs/2204.02320) · 91 | 234.55 |
+| 26 | Ivan Laptev | [Space-Time Interest Points](https://www.csc.kth.se/cvap/abstracts/LapLin03-ICCV.html) · 1,281 | [Video-Conditioned Policies](https://arxiv.org/abs/2305.06289) · 38 | 223.60 |
+| 27 | Dinesh Jayaraman | [Time-Agnostic Prediction](https://arxiv.org/abs/1808.07784) · 88 | [LIV](https://arxiv.org/abs/2306.00958) · 317 | 168.23 |
+| 28 | Jiajun Wu | [Visual Dynamics](https://arxiv.org/abs/1607.02586) · 224 | [Dream2Flow](https://arxiv.org/abs/2512.24766) · 50 | 107.12 |
+| 29 | Cordelia Schmid | [Video-Conditioned Policies](https://arxiv.org/abs/2305.06289) · 38 | [ViViDex](https://arxiv.org/abs/2404.15709) · 90 | 59.57 |
+| 30 | Oliver Groth | [RELATE](https://arxiv.org/abs/2007.01272) · 62 | [Mastering Stacking](https://arxiv.org/abs/2312.11374) · 17 | 33.67 |
 
-연구자 순서는 대표 비디오 논문과 대표 로보틱스 논문이 **서로 다른 두 편으로 확인된 경우에만** 계산했다.
+인용수는 **2026년 12월 1일 OpenAlex의 cited_by_count**로 통일했다. 신규 매칭은 제목·저자·DOI를 대조했고, 여러 버전의 인용수를 더하지 않았다. Visual Dynamics는 OpenAlex가 연결한 2018년 저널 확장판 레코드의 인용수를 한 번 사용했다. Space-Time Interest Points의 저자 레코드에 이름 없이 Laptev만 표시되는 경우는 공식 KTH 자료와 대조했다. Visual Dynamics는 OpenAlex에서 2018년 확장판으로 연결되는 레코드를 사용하므로 그 값은 한 번만 반영했다. 관측된 0과 인용수 적용 대상이 아닌 공식 기사·발표는 구분한다.
+
+### 오래된 논문의 누적 효과를 함께 보기
 
 $$
-\text{Bridge Impact}
-= \sqrt{(C_{video}+1)(C_{robotics}+1)} \times w_{evidence}
+\mathrm{Citations\ per\ year}=\frac{\mathrm{Observed\ citations}}{\max(1,\ 2026-\mathrm{first\ publication\ year}+1)}
 $$
 
-Evidence_strength가 High이면 1.0, Medium이면 0.8을 곱했다. High는 양쪽 논문의 직접 저자이거나 공식 프로젝트 역할을 확인한 경우다. Medium은 한쪽 연결이 팀 발표, 최근 프로젝트 페이지, 간접적인 기술 계보에 기대거나 직접 저자 여부를 충분히 확인하지 못한 경우다. 0.8은 추정된 통계 계수가 아니라 불확실한 연결을 보수적으로 낮추기 위한 규칙이다.
+이 보정은 월 단위 인용 속도나 분야 정규화가 아니다. 최초 공개 연도를 기준으로 오래된 논문의 누적 이점을 거칠게 점검하는 용도다.
 
-한 편의 논문이 비디오와 로보틱스를 직접 잇는 경우에는 중요한 브리지 사례로 남겼다. 다만 이 순위는 서로 다른 두 논문에서 확인되는 영향력을 비교하므로, 단일 논문 사례는 점수를 계산하지 않고 별도로 구분했다. Samarth Sinha의 연결은 개인 프로필과 공식 World Model Lab 발표로 확인하며, P032는 연구 논문이 아닌 공식 프로젝트 기사다. 이 사례는 논문 기반 점수 계산에서 따로 구분한다. 연구자 46명의 점수 자료 상태는 다음처럼 나뉜다.
+![직접 연결 자료의 누적·연차 보정 인용수](assets/top_bridge_papers_by_citations.png)
 
-| 점수 자료 상태 | 인원 | 순위 계산 |
-|---|---:|---|
-| 서로 다른 대표 논문 두 편이 모두 있음 | 27 | 이 중 Important_both=Yes인 23명만 계산 |
-| 한 편의 브리지 논문을 양쪽 근거로 사용 | 18 | 제외 |
-| 공식 프로젝트·역할 자료로 확인한 사례 | 1 | 제외 |
-| 대표 논문 또는 인용 자료가 일부 빠짐 | 0 | 제외 |
-| **합계** | **46** |  |
+이 점수는 분야 전체나 연구자 경력의 우열을 평가하지 않는다. 두 분야에서 작업한 사람을 먼저 고른 뒤 대표 논문 두 편을 비교하므로 표본 선정의 영향을 받는다. 공동저자별 기여를 인용수로 분리할 수도 없다. 연구자별 논문 쌍은 연결 근거이며, 두 논문의 가중치나 구조가 실제로 이전됐다는 증거와는 다르다.
 
-이 기준에서는 Chelsea Finn과 Sergey Levine이 공동 1위, Thomas Brox가 3위, Deepak Pathak이 4위, Frederik Ebert와 Sudeep Dasari가 공동 5위다. Agrim Gupta와 Fei-Fei Li는 공동 8위다.
+## 조사 데이터와 범위
 
-### 2026-11-03 인용수·순위 재계산
+[조사 데이터 내려받기](video_to_robotics_architecture_pilot.xlsx) · [전체 자료](data/references.json) · [연구자](data/researchers.json) · [인용 출처](data/citation_records.json)
 
-82편의 논문을 동일한 OpenAlex 서비스에서 조회했다. 기존 대표 논문·선정 기준·가중치를 유지해 23명의 Bridge Impact를 다시 계산했다. 동점에는 같은 순위를 부여하고 다음 순위는 건너뛴다. 다음은 상위 10위 이내의 결과다.
+엑셀과 데이터에는 88건 전체의 분류·출처·인용수, 연구자 46명의 근거, 30명의 점수, 차트 집계가 연결되어 있다. 이 지도는 공개 근거를 확인한 선별 표본이며 모든 연구자와 논문을 포괄하지 않는다. 현재 소속만으로 전환을 판단하지 않고, 개인별 저자 또는 프로젝트 근거와 비디오·물리 로봇 연결을 함께 확인했다.
 
-| 순위 | 연구자 | 비디오 논문 인용수 | 로봇 논문 인용수 | Bridge Impact |
-|---:|---|---:|---:|---:|
-| 1 | Chelsea Finn | 600 | 250 | 388.40 |
-| 1 | Sergey Levine | 600 | 250 | 388.40 |
-| 3 | Thomas Brox | 4,309 | 19 | 293.60 |
-| 4 | Deepak Pathak | 449 | 86 | 197.86 |
-| 5 | Frederik Ebert | 250 | 123 | 176.42 |
-| 5 | Sudeep Dasari | 250 | 123 | 176.42 |
-| 7 | Xiaolong Wang | 457 | 28 | 115.25 |
-| 8 | Agrim Gupta | 83 | 94 | 89.33 |
-| 8 | Fei-Fei Li | 83 | 94 | 89.33 |
-| 10 | Linxi Fan | 72 | 94 | 83.28 |
-| 10 | Yuke Zhu | 72 | 94 | 83.28 |
-
-이전 출처 ID 중 P067·P068·P069·P070·P072·P074는 다른 논문을 가리켰다. 제목·저자·DOI를 대조해 바로잡았으므로 이전 대비 순위 변화를 인용 증가만의 효과로 해석하면 안 된다. 일부 레코드는 최신 조회 인용수가 과거 기록보다 작다. 버전별 인용수를 합산하거나 감소를 임의로 보정하지 않고 조회값을 그대로 사용했다. 기존 표의 연도는 최초 공개 연도로 유지해 연령 보정의 분모를 바꾸지 않았다.
-
-[전체 조회·매칭 기록](updates/citations-2026-11-03.json) · [연구자 23명 순위](updates/researcher-ranks-2026-11-03.json) · [과거 값 보존본 — 일부 출처 오류 포함](updates/citations-2026-09-02-legacy.json)
-
-### 이 숫자를 그대로 순위표로 보기는 어렵다
-
-Bridge Impact는 비디오와 로보틱스 양쪽에서 중요한 작업이 확인된 사람을 먼저 고른 뒤 그 교집합 안에서 계산한다. 이미 두 분야에서 알려진 사람이 위로 오르기 쉬운 것은 지표의 결과이면서 표본 선택의 결과이기도 하다. 새로운 전환자를 독립적으로 찾아내는 점수도, 연구자의 전체 커리어 영향력 순위도 아니다.
-
-대표 논문을 한두 편만 고르면서 빠지는 기여가 있고, 공동저자의 실제 기여도도 인용수로 나눌 수 없다. 2025–2026년 논문은 몇 달 사이 인용수가 크게 변할 수 있다. 그래서 누적 인용수, 연차 보정값, 정성적인 근거를 함께 보는 편이 낫다.
-
-### 표본 수정 이력
-
-2026년 9월 5일 재검토에서 연구자 표본은 52명에서 46명으로 줄였고, 자료 목록은 기존 66건을 유지한 채 P067–P074 논문 8편을 추가해 74건으로 늘렸다. 추가 목록과 제외 이유는 [수정 이력](https://2seungeun.github.io/2seungeun/notes/01-video-to-robotics-transition/revision-history.html)에 기록했다. 2026년 9월 30일에는 대표 논문 ID와 보조 열, 인용 출처 링크, 분류 설명과 계보 차트를 바로잡았다. 이후 2026년 11월 3일에 인용수와 순위를 갱신하고 잘못 연결된 출처 ID 6건을 수정했다.
-
-<p align="center" class="article-copyright">© 2026 이승은. All rights reserved.</p>
+<p class="article-copyright">© 2026 Seungeun Lee. All rights reserved.</p>

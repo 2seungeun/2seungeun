@@ -85,3 +85,10 @@ details[open] summary {
   color: #8c959f;
   font-size: 0.8em;
 }
+
+/* Keep evidence tables readable on narrow screens. */
+section table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
